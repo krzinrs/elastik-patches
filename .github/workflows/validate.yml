@@ -10,6 +10,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 jobs:
   validar:
@@ -81,3 +82,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
         run: gh pr merge "$PR" --squash
+
+      # Merge com token do Actions não dispara o push do catalog.yml;
+      # workflow_dispatch dispara. Sem isto o catalog.json fica velho.
+      - name: Regenerar catálogo
+        if: steps.validar.outputs.valido == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh workflow run catalog.yml --repo "$REPO" --ref main
