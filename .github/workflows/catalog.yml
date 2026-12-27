@@ -1,0 +1,37 @@
+name: Gerar catálogo
+
+# Depois de merge na main, regenera o catalog.json que o app baixa.
+# O commit do robô só toca catalog.json, fora dos paths abaixo,
+# então não dispara de novo.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "patches/**"
+      - "banned.json"
+      - "tools/validate.py"
+
+permissions:
+  contents: write
+
+jobs:
+  catalogo:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gerar catalog.json
+        run: python3 tools/validate.py catalog --root . --out catalog.json
+
+      - name: Commitar se mudou
+        run: |
+          if git diff --quiet catalog.json; then
+            echo "catálogo sem mudança"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json
+          git commit -m "catalogo: regenerar apos merge"
+          git push
