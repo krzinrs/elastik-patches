@@ -1,8 +1,11 @@
 name: Gerar catálogo
 
 # Depois de merge na main, regenera o catalog.json que o app baixa.
-# O commit do robô só toca catalog.json, fora dos paths abaixo,
-# então não dispara de novo.
+# Push feito com o token do Actions (o merge do robô) não dispara
+# workflow de push, então o validate.yml chama este aqui via
+# workflow_dispatch, que é exceção a essa regra. O commit do robô
+# só toca catalog.json, fora dos paths abaixo, então não dispara
+# de novo.
 on:
   push:
     branches: [main]
@@ -10,13 +13,13 @@ on:
       - "patches/**"
       - "banned.json"
       - "tools/validate.py"
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
   catalogo:
-    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
