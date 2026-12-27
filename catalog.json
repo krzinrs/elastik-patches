@@ -3,10 +3,10 @@
   "patches": [
     {
       "creator": "krzinrs",
-      "description": "Patch de teste do robô da loja da comunidade. Unit desligada: se ligada, força o retorno do gerador aleatório para 0.",
+      "description": "Patch de teste do robô da loja da comunidade, atualizado pelo PR. Unit desligada: se ligada, força o retorno do gerador aleatório para 0.",
       "enabled": false,
       "name": "Random de teste",
-      "patchVersion": "1.0",
+      "patchVersion": "1.1",
       "publishedAt": "2026-12-27",
       "targetPackage": "com.sec.android.app.popupcalculator",
       "units": [
