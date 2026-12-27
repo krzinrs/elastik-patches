@@ -81,14 +81,8 @@ atualização disponível no app e atualiza quando quiser.
 
 ## Remoção
 
-Patch que quebra o aplicativo dos outros ou age de má-fé sai da loja:
-o download é desativado e quem já instalou é avisado de que ele não
-está mais disponível. O patch instalado não é desligado nem apagado;
-quem decide é o usuário.
-
-A validação confere o formato, não a intenção. Por isso a descrição
-precisa ser honesta e as units ficam visíveis no detalhe antes de
-instalar: quem instala confere o que o patch faz.
+Patch que quebra regra sai da loja. Quem já instalou vê o aviso no
+app e o patch continua dele. As units ficam visíveis antes de instalar.
 
 ## Arquivos gerados
 
