@@ -1,6 +1,6 @@
 # Patches da comunidade do Elastik
 
-Este repo é a loja da comunidade do [Elastik](https://github.com/krzinrs/Elastik).
+Este repo é a loja da comunidade do Elastik.
 Cada patch é um arquivo JSON de dado declarativo: o app mostra as units no
 detalhe antes de instalar, instala desligado e só pede acesso ao app alvo
 quando o usuário liga o patch.
@@ -19,6 +19,9 @@ empurra no mesmo PR.
 O robô valida **forma**, não intenção. Patch malicioso bem-formado passa na
 validação, é removido depois por banimento e quem já instalou vê o aviso no
 app. Não publique patch que quebre o app dos outros.
+
+O `catalog.json` é gerado pelo robô a partir dos patches publicados, não
+edite ele na mão. O `banned.json` só o mantenedor edita.
 
 ## Formato do arquivo
 
