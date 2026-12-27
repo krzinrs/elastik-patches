@@ -1,4 +1,37 @@
 {
   "version": 3,
-  "patches": []
+  "patches": [
+    {
+      "creator": "krzinrs",
+      "description": "Patch de teste do robô da loja da comunidade. Unit desligada: se ligada, força o retorno do gerador aleatório para 0.",
+      "enabled": false,
+      "name": "Random de teste",
+      "patchVersion": "1.0",
+      "publishedAt": "2026-12-27",
+      "targetPackage": "com.sec.android.app.popupcalculator",
+      "units": [
+        {
+          "argumentOverrides": {},
+          "className": "java.util.Random",
+          "enabled": false,
+          "executeOriginal": true,
+          "id": "random-next-int-0",
+          "methodName": "nextInt",
+          "name": "",
+          "parameterTypes": [
+            "int"
+          ],
+          "returnOverride": {
+            "type": "int",
+            "value": "0"
+          },
+          "returnType": "int"
+        }
+      ],
+      "updatedAt": "2026-12-27",
+      "id": "krzinrs/random-de-teste",
+      "storeId": "krzinrs/random-de-teste",
+      "origin": "community"
+    }
+  ]
 }
